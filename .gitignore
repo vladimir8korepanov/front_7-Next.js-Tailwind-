@@ -10,6 +10,9 @@
 !.yarn/releases
 !.yarn/versions
 
+# Build files
+*.log
+
 # testing
 /coverage
 
@@ -23,6 +26,7 @@
 # misc
 .DS_Store
 *.pem
+Thumbs.db
 
 # debug
 npm-debug.log*
@@ -32,6 +36,16 @@ yarn-error.log*
 
 # env files (can opt-in for committing if needed)
 .env*
+!.env.example
+
+# IDE
+.vscode/
+.idea/
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
 
 # vercel
 .vercel
@@ -39,3 +53,9 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# Local development
+.tmp/
+.dist/
+
+node_modules

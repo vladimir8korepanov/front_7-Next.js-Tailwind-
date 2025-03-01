@@ -1,0 +1,86 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+/* @import "tailwindcss"; */
+
+
+:root {
+    --background: #000000;
+    --foreground: #ffffff;
+    --primary: #FF5733;
+  }
+  
+@layer base {
+    body {
+      @apply bg-background text-foreground font-sans antialiased;
+      text-rendering: optimizeLegibility;
+      overflow-x: hidden;
+    }
+    
+    h1, h2, h3, h4, h5, h6 {
+      @apply font-tanako font-bold;
+    }
+    
+    ::selection {
+      @apply bg-primary/30 text-foreground;
+    }
+}
+
+@layer components {
+    .glass-panel {
+        @apply bg-glass-panel backdrop-blur-sm border border-white/10;
+    }
+
+    .drift-button {
+        @apply px-4 py-2 rounded-lg transition-all duration-300 
+                hover:scale-105 active:scale-95 
+                /* shadow-drift-card hover:shadow-button-hover; */
+        }
+}
+
+/* Анимации */
+@layer utilities {
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(20px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .animate-fade-in {
+        animation: fadeIn 1s ease-in-out;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        .animate-fade-in {
+            animation: none;
+        }
+    }
+
+    @media (min-width: 768px) {
+      ::-webkit-scrollbar {
+          @apply w-2 h-2;
+      }
+
+      ::-webkit-scrollbar-track {
+          @apply bg-black/20;
+      }
+
+      ::-webkit-scrollbar-thumb {
+          @apply bg-primary rounded-full hover:bg-primary/80;
+      }
+    }
+}
+  
+
+@font-face {
+  font-family: 'Tanako Gaichi Regular';
+  src: url('/fonts/TanakoGaichi-Regular.ttf') format('truetype');
+}
+.font-tanako {
+  font-family: 'Tanako Gaichi Regular', sans-serif;
+}
